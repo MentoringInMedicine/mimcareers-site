@@ -17,3 +17,25 @@
     });
   });
 })();
+
+// Google Forms wiring: site forms post into a hidden iframe so the visitor
+// stays on the page; on submit we swap the form for its success message.
+(function () {
+  var frame = document.createElement('iframe');
+  frame.name = 'mim-gform-frame';
+  frame.style.display = 'none';
+  frame.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(frame);
+  document.querySelectorAll('form.gform').forEach(function (form) {
+    form.addEventListener('submit', function () {
+      var box = form.closest('.formbox');
+      setTimeout(function () {
+        form.style.display = 'none';
+        if (box) {
+          var s = box.querySelector('.form-success');
+          if (s) { s.hidden = false; }
+        }
+      }, 600);
+    });
+  });
+})();
